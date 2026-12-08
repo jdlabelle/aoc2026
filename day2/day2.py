@@ -5,6 +5,7 @@ def process_input(filename):
     return program
 
 def find_distance(program):
+    """Solve Day 2 Part 1"""
     cycle = 'roygbv'
     total_distance = 0
     cur_pos = 0    # 'r'
@@ -24,6 +25,10 @@ def find_distance(program):
 
     print(total_distance)
     return total_distance
+
+def find_distance_p2(program):
+    """Solve Day 2 Part 2"""
+    pass
 
 def main():
     program = process_input('input.txt')
