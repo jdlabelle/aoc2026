@@ -25,5 +25,3 @@ def test_distance_d2():
     assert d1 == 33
     assert d2 == 55
     assert d3 == 103
-    
-
