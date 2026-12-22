@@ -1,3 +1,4 @@
+# Successful solutions for Day2 P1 and P2
 
 def process_input(filename):
     with open(filename, 'r', encoding='utf8') as f:
@@ -26,7 +27,9 @@ def find_distance(program):
     print(total_distance)
     return total_distance
 
-def restructure_input(program) -> dict:
+def restructure_input(program):
+    """Reorganize the input to solve Part 2"""
+    optimal_cycle = 'rvbgyo'
     counts = dict()
     for char in program:
         if char not in counts:
@@ -34,32 +37,18 @@ def restructure_input(program) -> dict:
         else:
             counts[char] += 1
     print(counts)
-    return counts
-
-def find_distance_p2(counts: dict):
-    """Solve Day 2 Part 2"""
-    cycle = 'roygbv'
-    total_distance = 0
-    cur_pos = 0    # 'r'
-    next_char = cycle[cur_pos - 1]
-    # Need to figure out the accumulation, now that I know how to calculate the next char
-    for char in counts:
-        dist = counts[char] * 6
-
-
-
-    # below this is dumb
-    r_dist = counts['r'] * 6
-    if 'v' in counts:
-        total_distance += 5
-    v_dist = counts['v'] * 6
-
-    pass
+    restructured = ''
+    for char in optimal_cycle:
+        if char in counts:
+            restructured += (counts.get(char) * char)
+    
+    return restructured
 
 def main():
     program = process_input('input.txt')
-    restructure_input(program)
-    #find_distance(program)
+    restructured = restructure_input(program)
+    print(restructured)
+    find_distance(restructured)
 
 
 if __name__ == '__main__':

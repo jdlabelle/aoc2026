@@ -1,4 +1,4 @@
-from day2 import find_distance, find_distance_p2
+from day2 import find_distance, restructure_input
 
 def test_distance_d1():
     ex1 = 'roygbv'
@@ -18,9 +18,9 @@ def test_distance_d2():
     ex2 = 'groovyyoyo'
     ex3 = 'roygbvroygbvroygbv'
 
-    d1 = find_distance_p2(ex1)
-    d2 = find_distance_p2(ex2)
-    d3 = find_distance_p2(ex3)
+    d1 = find_distance(restructure_input(ex1))
+    d2 = find_distance(restructure_input(ex2))
+    d3 = find_distance(restructure_input(ex3))
 
     assert d1 == 33
     assert d2 == 55
